@@ -1,0 +1,286 @@
+/* ===== БАЗОВІ ЗМІННІ ДЛЯ СВІТЛОЇ ТЕМИ (ДЕНЬ) ===== */
+:root {
+  --bg-page: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-muted: #f1f5f9;
+  --text-main: #1e293b;
+  --text-secondary: #475569;
+  --border-color: #cbd5e1;
+
+  --ua-blue: #0057b7;
+  --ua-blue-dark: #003d82;
+  --ua-yellow: #ffd700;
+
+  --valid-color: #16a34a;
+  --valid-bg: #f0fdf4;
+  --invalid-color: #dc2626;
+  --invalid-bg: #fef2f2;
+
+  --shadow-card: 0 10px 25px -5px rgba(0, 87, 183, 0.12);
+}
+
+/* ===== ЗМІННІ ДЛЯ ТЕМНОЇ ТЕМИ (НІЧ) ===== */
+body.dark-theme {
+  --bg-page: #0f172a;
+  --bg-surface: #1e293b;
+  --bg-muted: #334155;
+  --text-main: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --border-color: #475569;
+
+  --valid-color: #4ade80;
+  --valid-bg: rgba(22, 163, 74, 0.15);
+  --invalid-color: #f87171;
+  --invalid-bg: rgba(220, 38, 38, 0.15);
+
+  --shadow-card: 0 10px 25px -5px rgba(0, 0, 0, 0.45);
+}
+
+/* ===== ЗАГАЛЬНІ СТИЛІ ===== */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Плавне підлаштування вже існуючих блоків Tailwind під темну тему */
+body.dark-theme header,
+body.dark-theme #sports article,
+body.dark-theme #athletes-grid > div,
+body.dark-theme #timeline .bg-white,
+body.dark-theme #article-modal > div {
+  background-color: var(--bg-surface) !important;
+  border-color: var(--border-color) !important;
+  color: var(--text-main) !important;
+}
+
+body.dark-theme #athletes {
+  background-color: #111827 !important;
+  border-color: var(--border-color) !important;
+}
+
+body.dark-theme h1,
+body.dark-theme h2,
+body.dark-theme h3,
+body.dark-theme header span {
+  color: var(--text-main);
+}
+
+body.dark-theme p,
+body.dark-theme nav a {
+  color: var(--text-secondary);
+}
+
+/* Кнопка перемикання теми */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 0.65rem;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-surface);
+  color: var(--text-main);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.theme-toggle:hover {
+  transform: translateY(-2px);
+  border-color: var(--ua-blue);
+}
+
+/* ===== ЕФЕКТ КАРТОК ===== */
+.card-hover {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-card);
+}
+
+/* ===== СЕКЦІЯ ТА ФОРМА ЗВОРОТНОГО ЗВ'ЯЗКУ ===== */
+.contact-section {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 4.5rem 1.5rem;
+}
+
+.contact-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.contact-eyebrow {
+  color: var(--ua-blue);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.contact-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(1.75rem, 4vw, 2.35rem);
+  font-weight: 800;
+  margin-top: 0.35rem;
+}
+
+.contact-form {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 1.5rem;
+  padding: 2rem;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.form-fieldset {
+  border: 1px solid var(--border-color);
+  border-radius: 1rem;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.form-legend {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 0 0.5rem;
+  color: var(--ua-blue);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.form-group label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 0.75rem 0.95rem;
+  border-radius: 0.75rem;
+  border: 2px solid var(--border-color);
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  font-size: 0.95rem;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.form-group textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--ua-blue);
+  box-shadow: 0 0 0 3px rgba(0, 87, 183, 0.18);
+}
+
+/* ===== ВІЗУАЛЬНЕ ПІДСВІЧУВАННЯ :valid ТА :invalid ===== */
+.form-group input:valid,
+.form-group select:valid,
+.form-group textarea:valid {
+  border-color: var(--valid-color);
+  background-color: var(--valid-bg);
+}
+
+/* Показуємо червоне підсвічування, коли поле порожнє або заповнене неправильно */
+.form-group input:invalid:not(:placeholder-shown),
+.form-group textarea:invalid:not(:placeholder-shown),
+.form-group input:focus:invalid,
+.form-group select:focus:invalid,
+.form-group textarea:focus:invalid {
+  border-color: var(--invalid-color);
+  background-color: var(--invalid-bg);
+}
+
+/* Якщо хочеш, щоб обов'язкові поля одразу підсвічувалися червоним:
+   розкоментуй рядки нижче */
+/*
+.form-group input:invalid,
+.form-group select:invalid,
+.form-group textarea:invalid {
+  border-color: var(--invalid-color);
+  background-color: var(--invalid-bg);
+}
+*/
+
+/* Підказка під полем */
+.form-hint {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+/* ===== CHECKBOX ЗГОДИ ===== */
+.checkbox-group {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 0.65rem;
+}
+
+.checkbox-group input[type="checkbox"] {
+  width: 1.15rem;
+  height: 1.15rem;
+  margin-top: 0.15rem;
+  accent-color: var(--ua-blue);
+  cursor: pointer;
+}
+
+.checkbox-group input[type="checkbox"]:focus:invalid {
+  outline: 2px solid var(--invalid-color);
+  outline-offset: 2px;
+}
+
+.checkbox-group label {
+  font-weight: 500;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+/* ===== КНОПКА ВІДПРАВКИ ===== */
+.submit-btn {
+  padding: 0.9rem 1.5rem;
+  border: none;
+  border-radius: 0.85rem;
+  background-color: var(--ua-blue);
+  color: #ffffff;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.25s ease, transform 0.2s ease;
+}
+
+.submit-btn:hover {
+  background-color: var(--ua-blue-dark);
+  transform: translateY(-2px);
+}
+
+.submit-btn:active {
+  transform: translateY(0);
+}
