@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Спорт України: Гордість та Перемоги</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            heading: ['Montserrat', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            uaBlue: '#0057B7',
+            uaDarkBlue: '#003D82',
+            uaYellow: '#FFD700',
+            uaGold: '#F59E0B',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    .hero-gradient {
+      background: linear-gradient(135deg, #002855 0%, #0057B7 60%, #0077E6 100%);
+    }
+    .card-hover {
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 25px -5px rgba(0, 87, 183, 0.15), 0 8px 10px -6px rgba(0, 87, 183, 0.1);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased">
+
+  <!-- Навігація -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-lg overflow-hidden flex flex-col shadow-sm border border-slate-200">
+          <div class="h-1/2 bg-uaBlue"></div>
+          <div class="h-1/2 bg-uaYellow"></div>
+        </div>
+        <span class="font-heading font-extrabold text-lg sm:text-xl tracking-tight text-slate-900 group-hover:text-uaBlue transition">
+          СПОРТ <span class="text-uaBlue">УКРАЇНИ</span>
+        </span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-600">
+        <a href="#sports" class="hover:text-uaBlue transition">Види спорту</a>
+        <a href="#athletes" class="hover:text-uaBlue transition">Видатні спортсмени</a>
+        <a href="#timeline" class="hover:text-uaBlue transition">Хронологія перемог</a>
+        <a href="#quiz" class="hover:text-uaBlue transition">Вікторина</a>
+      </nav>
+
+      <a href="#quiz" class="bg-uaBlue hover:bg-uaDarkBlue text-white text-sm font-semibold px-4 py-2 rounded-lg transition shadow-sm">
+        Перевір знання
+      </a>
+    </div>
+  </header>
+
+  <!-- Головний екран (Hero) -->
+  <section id="top" class="hero-gradient text-white relative overflow-hidden">
+    <div class="absolute inset-0 opacity-10 pointer-events-none">
+      <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-uaYellow blur-3xl"></div>
+      <div class="absolute bottom-0 left-10 w-80 h-80 rounded-full bg-white blur-3xl"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28 relative z-10">
+      <div class="max-w-3xl">
+        <span class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm border border-white/25 text-uaYellow text-xs sm:text-sm font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full mb-6">
+          🏆 Незламність • Сила • Характер
+        </span>
+        <h1 class="font-heading font-black text-4xl sm:text-5xl lg:text-6xl leading-tight mb-6">
+          Український спорт: <span class="text-uaYellow">історія великих перемог</span>
+        </h1>
+        <p class="text-lg sm:text-xl text-blue-100 leading-relaxed mb-8 max-w-2xl">
+          Від олімпійського золота та світових рекордів до сучасних тріумфів на найпрестижніших аренах планети. Дізнайтеся більше про провідні види спорту та легендарних атлетів України.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href="#sports" class="bg-uaYellow hover:bg-amber-400 text-slate-950 font-heading font-bold px-6 py-3.5 rounded-xl shadow-lg transition">
+            Читати статті про спорт
+          </a>
+          <a href="#athletes" class="bg-white/15 hover:bg-white/25 text-white border border-white/30 font-heading font-bold px-6 py-3.5 rounded-xl transition">
+            Легенди України
+          </a>
+        </div>
+      </div>
+
+      <!-- Статистика -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mt-16 pt-10 border-t border-white/20">
+        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-5 border border-white/15">
+          <div class="font-heading font-black text-3xl sm:text-4xl text-uaYellow">150+</div>
+          <div class="text-sm text-blue-100 mt-1">Олімпійських медалей незалежної України</div>
+        </div>
+        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-5 border border-white/15">
+          <div class="font-heading font-black text-3xl sm:text-4xl text-uaYellow">38</div>
+          <div class="text-sm text-blue-100 mt-1">Золотих нагород літніх та зимових Ігор</div>
+        </div>
+        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-5 border border-white/15">
+          <div class="font-heading font-black text-3xl sm:text-4xl text-uaYellow">35</div>
+          <div class="text-sm text-blue-100 mt-1">Світових рекордів Сергія Бубки</div>
+        </div>
+        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-5 border border-white/15">
+          <div class="font-heading font-black text-3xl sm:text-4xl text-uaYellow">№1</div>
+          <div class="text-sm text-blue-100 mt-1">Абсолютні чемпіони світу в боксі та стрибках</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Розділ: Статті про види спорту -->
+  <section id="sports" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      <div>
+        <span class="text-uaBlue font-bold text-sm uppercase tracking-wider">Аналітика та історія</span>
+        <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900 mt-1">
+          Провідні види спорту в Україні
+        </h2>
+      </div>
+
+      <!-- Фільтри -->
+      <div id="sport-filters" class="flex flex-wrap gap-2">
+        <button data-filter="all" class="filter-btn active bg-uaBlue text-white px-4 py-2 rounded-lg text-sm font-semibold transition">Усі</button>
+        <button data-filter="combat" class="filter-btn bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 px-4 py-2 rounded-lg text-sm font-semibold transition">Єдиноборства</button>
+        <button data-filter="olympic" class="filter-btn bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 px-4 py-2 rounded-lg text-sm font-semibold transition">Олімпійські</button>
+        <button data-filter="team" class="filter-btn bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 px-4 py-2 rounded-lg text-sm font-semibold transition">Командні</button>
+      </div>
+    </div>
+
+    <div id="sports-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+  </section>
+
+  <!-- Розділ: Видатні спортсмени -->
+  <section id="athletes" class="py-20 bg-slate-100 border-y border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="text-uaBlue font-bold text-sm uppercase tracking-wider">Гордість нації</span>
+          <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900 mt-1">
+            Видатні спортсмени України
+          </h2>
+        </div>
+
+        <!-- Пошук -->
+        <div class="relative w-full md:w-80">
+          <input
+            type="text"
+            id="athlete-search"
+            placeholder="Пошук за ім'ям або видом спорту..."
+            class="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-uaBlue"
+          />
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z" />
+          </svg>
+        </div>
+      </div>
+
+      <div id="athletes-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- Розділ: Хронологія перемог -->
+  <section id="timeline" class="py-20 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-14">
+      <span class="text-uaBlue font-bold text-sm uppercase tracking-wider">Віхи історії</span>
+      <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900 mt-1">
+        Золоті сторінки українського спорту
+      </h2>
+    </div>
+
+    <div class="space-y-8 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-uaBlue before:via-uaYellow before:to-uaBlue">
+      <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
+        <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-white bg-uaBlue text-white font-bold text-xs shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2">
+          1994
+        </div>
+        <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="font-heading font-bold text-uaBlue text-sm">Ліллегаммер 1994</div>
+          <h3 class="font-heading font-bold text-lg text-slate-900 mt-0.5">Перше олімпійське золото незалежної України</h3>
+          <p class="text-sm text-slate-600 mt-2">Фігуристка Оксана Баюл здобула історичну золоту медаль зимової Олімпіади, і на арені вперше пролунав Гімн незалежної України.</p>
+        </div>
+      </div>
+
+      <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
+        <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-white bg-uaYellow text-slate-900 font-bold text-xs shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2">
+          2004
+        </div>
+        <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="font-heading font-bold text-amber-600 text-sm">Футбольний тріумф</div>
+          <h3 class="font-heading font-bold text-lg text-slate-900 mt-0.5">«Золотий м'яч» Андрія Шевченка</h3>
+          <p class="text-sm text-slate-600 mt-2">Нападник збірної України та «Мілана» став третім українцем в історії (після Олега Блохіна та Ігоря Бєланова), який отримав найпрестижнішу індивідуальну нагороду світового футболу.</p>
+        </div>
+      </div>
+
+      <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
+        <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-white bg-uaBlue text-white font-bold text-xs shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2">
+          2012
+        </div>
+        <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="font-heading font-bold text-uaBlue text-sm">Лондон 2012</div>
+          <h3 class="font-heading font-bold text-lg text-slate-900 mt-0.5">Золоте покоління українського боксу</h3>
+          <p class="text-sm text-slate-600 mt-2">Олександр Усик та Василь Ломаченко стали олімпійськими чемпіонами Лондона, започаткувавши нову еру домінування України на професійному рингу.</p>
+        </div>
+      </div>
+
+      <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
+        <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-white bg-uaYellow text-slate-900 font-bold text-xs shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2">
+          2024
+        </div>
+        <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="font-heading font-bold text-amber-600 text-sm">Париж 2024 та світові рекорди</div>
+          <h3 class="font-heading font-bold text-lg text-slate-900 mt-0.5">Світовий рекорд Ярослави Магучіх та 12 медалей Олімпіади</h3>
+          <p class="text-sm text-slate-600 mt-2">Ярослава Магучіх побила світовий рекорд у стрибках у висоту (2.10 м), який тримався 37 років, і здобула олімпійське золото, а Олександр Усик став абсолютним чемпіоном світу у надважкій вазі.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Розділ: Інтерактивна вікторина -->
+  <section id="quiz" class="py-20 bg-slate-900 text-white">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10">
+        <span class="text-uaYellow font-bold text-sm uppercase tracking-wider">Інтерактив</span>
+        <h2 class="font-heading font-extrabold text-3xl sm:text-4xl mt-1">
+          Вікторина: Наскільки добре ти знаєш спорт України?
+        </h2>
+      </div>
+
+      <div id="quiz-container" class="bg-slate-800 border border-slate-700 rounded-3xl p-6 sm:p-8 shadow-xl"></div>
+    </div>
+  </section>
+
+  <!-- Футер -->
+  <footer class="bg-slate-950 text-slate-400 py-10 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2.5">
+        <div class="w-6 h-6 rounded overflow-hidden flex flex-col">
+          <div class="h-1/2 bg-uaBlue"></div>
+          <div class="h-1/2 bg-uaYellow"></div>
+        </div>
+        <span class="font-heading font-bold text-white text-sm">СПОРТ УКРАЇНИ</span>
+      </div>
+      <p class="text-xs sm:text-sm text-center">
+        Інформаційно-просвітницький портал про спортивні досягнення та легендарних атлетів України.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Модальне вікно для читання статті -->
+  <div id="article-modal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl p-6 sm:p-8 relative">
+      <button id="close-modal" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold">
+        ✕
+      </button>
+      <div id="modal-badge" class="inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-blue-50 text-uaBlue mb-3"></div>
+      <h3 id="modal-title" class="font-heading font-extrabold text-2xl sm:text-3xl text-slate-900 mb-3"></h3>
+      <p id="modal-subtitle" class="text-sm font-medium text-slate-500 mb-6"></p>
+      <div id="modal-body" class="space-y-4 text-slate-700 leading-relaxed text-base"></div>
+    </div>
+  </div>
+
+  <script>
+    const sportsArticles = [
+      {
+        id: 'boxing',
+        category: 'combat',
+        categoryLabel: 'Єдиноборства',
+        icon: '🥊',
+        title: 'Українська школа боксу: феномен світового рингу',
+        summary: 'Як українські боксери підкорили олімпійські п’єдестали та зібрали всі пояси професійного боксу.',
+        readTime: '4 хв читання',
+        content: [
+          'Українська школа боксу по праву вважається однією з найсильніших у світі. Ще у 1996 році Володимир Кличко здобув перше олімпійське золото для незалежної України в Атланті, а згодом разом із братом Віталієм понад десятиліття домінував у надважкій вазі світового професійного боксу.',
+          'Нову золоту сторінку відкрила Олімпіада-2012 у Лондоні, де українська збірна виборола одразу дві золоті, одну срібну та дві бронзові медалі. Василь Ломаченко став дворазовим олімпійським чемпіоном, а Олександр Усик — чемпіоном у важкій вазі.',
+          'На професійному рингу Олександр Усик досяг унікального результату: він став абсолютним чемпіоном світу спершу у першій важкій вазі (cruiserweight), а у травні 2024 року — першим за 25 років абсолютним чемпіоном світу у надважкій вазі (heavyweight).'
+        ]
+      },
+      {
+        id: 'athletics',
+        category: 'olympic',
+        categoryLabel: 'Олімпійські види',
+        icon: '🏃‍♀️',
+        title: 'Легка атлетика: від рекордів Бубки до висоти Магучіх',
+        summary: 'Королева спорту в Україні завжди славилася стрибковими дисциплінами, багатоборством та бігом.',
+        readTime: '4 хв читання',
+        content: [
+          'Легка атлетика традиційно приносить Україні найбільшу кількість нагород на чемпіонатах світу та Олімпійських іграх. Символом цілої епохи став Сергій Бубка — перший у світі стрибун із жердиною, який подолав висоту 6 метрів і встановив 35 світових рекордів.',
+          'Сьогодні українські стрибки у висоту переживають справжній ренесанс. Ярослава Магучіх у липні 2024 року в Парижі підкорила планку на висоті 2,10 м, побивши світовий рекорд Стефки Костадінової, що тримався з 1987 року, а за місяць виборола золото Олімпіади-2024.',
+          'Поруч із нею світову еліту формують Ірина Геращенко, Юлія Левченко, метальник молота Михайло Кохан та багатоборка Наталія Добринська — олімпійська чемпіонка Пекіна-2008.'
+        ]
+      },
+      {
+        id: 'fencing',
+        category: 'combat',
+        categoryLabel: 'Єдиноборства',
+        icon: '🤺',
+        title: 'Фехтування: блиск української шаблі та шпаги',
+        summary: 'Чому українські фехтувальники стабільно входять до світової еліти на кожній Олімпіаді.',
+        readTime: '3 хв читання',
+        content: [
+          'Українське фехтування має глибокі традиції, сформовані потужними школами Києва, Миколаєва, Львова та Харкова. На Олімпійських іграх 2008 року в Пекіні жіноча збірна України з фехтування на шаблях (Ольга Харлан, Олена Хомрова, Галина Пундик, Ольга Жовнір) здобула драматичне золото у фіналі проти Китаю.',
+          'Ольга Харлан стала найтитулованішою олімпійкою в історії України, зібравши шість олімпійських нагород на п’яти різних Олімпіадах, включно із командним золотом Парижа-2024.',
+          'Не менш яскравими є перемоги українських шпажисток: Яна Шемякіна стала олімпійською чемпіонкою Лондона-2012 в індивідуальній першості.'
+        ]
+      },
+      {
+        id: 'football',
+        category: 'team',
+        categoryLabel: 'Командні види',
+        icon: '⚽',
+        title: 'Футбол: гра мільйонів та європейські тріумфи',
+        summary: 'Від легенд київського «Динамо» та трьох «Золотих м’ячів» до виступів збірної України на Євро.',
+        readTime: '5 хв читання',
+        content: [
+          'Футбол — наймасовіший та найпопулярніший вид спорту в Україні. Українські футболісти тричі ставали володарями «Золотого м’яча» найкращого гравця Європи: Олег Блохін (1975), Ігор Бєланов (1986) та Андрій Шевченко (2004).',
+          'На клубному рівні українські команди здобували європейські трофеї: київське «Динамо» двічі вигравало Кубок володарів кубків та Суперкубок УЄФА, а донецький «Шахтар» у 2009 році завоював останній в історії Кубок УЄФА.',
+          'Національна збірна України дійшла до чвертьфіналу Чемпіонату світу-2006 та Євро-2020, виховавши нове покоління зірок провідних європейських ліг — Олександра Зінченка, Михайла Мудрика, Артема Довбика, Іллю Забарного та Андрія Луніна.'
+        ]
+      },
+      {
+        id: 'gymnastics',
+        category: 'olympic',
+        categoryLabel: 'Олімпійські види',
+        icon: '🤸',
+        title: 'Спортивна та художня гімнастика: грація і характер',
+        summary: 'Школа Дерюгіних та олімпійські чемпіони спортивної гімнастики, якими захоплюється світ.',
+        readTime: '4 хв читання',
+        content: [
+          'Українська гімнастика відома у всьому світі своєю виразністю, складністю елементів та незламним характером спортсменів. Лілія Подкопаєва у 1996 році в Атланті стала абсолютною олімпійською чемпіонкою зі спортивної гімнастики, виконавши подвійне сальто вперед із поворотом на 180 градусів, яке досі ніхто не повторив на змаганнях.',
+          'У чоловічій спортивній гімнастиці золоті олімпійські нагороди виборювали Рустам Шаріпов, Валерій Гончаров та Олег Верняєв (чемпіон Ріо-2016 на паралельних брусах).',
+          'У художній гімнастиці Київська школа Дерюгіних виховала олімпійських чемпіонок Олександру Тимошенко та Катерину Серебрянську, а також багаторазову чемпіонку світу Ганну Безсонову.'
+        ]
+      },
+      {
+        id: 'rowing_swimming',
+        category: 'olympic',
+        categoryLabel: 'Олімпійські види',
+        icon: '🛶',
+        title: 'Водні види: веслування та плавання на вершині світу',
+        summary: 'Рекорди «Золотої рибки» Яни Клочкової та олімпійські перемоги Юрія Чебана і Людмили Лузан.',
+        readTime: '3 хв читання',
+        content: [
+          'Водні види спорту принесли Україні чимало олімпійських тріумфів. Плавчиня Яна Клочкова здобула чотири золоті та одну срібну олімпійську медаль на Іграх у Сіднеї (2000) та Афінах (2004), за що отримала прізвисько «Золота рибка».',
+          'У 2021 році в Токіо плавець Михайло Романчук виборов срібну та бронзову нагороди на стаєрських дистанціях вільним стилем.',
+          'У веслуванні на байдарках і каное дворазовим олімпійським чемпіоном став каноїст Юрій Чебан (Лондон-2012 та Ріо-2016), а каноїстки Людмила Лузан та Анастасія Рибачок здобули срібло у Токіо-2020 та Парижі-2024.'
+        ]
+      }
+    ];
+
+    const athletesData = [
+      {
+        name: 'Олександр Усик',
+        sport: 'Бокс',
+        achievements: 'Абсолютний чемпіон світу у 2 вагових категоріях, олімпійський чемпіон-2012',
+        bio: 'Уродженець Сімферополя, непереможний український боксер-професіонал. Перший абсолютний чемпіон світу у надважкій вазі в епоху чотирьох поясів (WBA, WBC, IBF, WBO).',
+        badge: '🥊 Бокс'
+      },
+      {
+        name: 'Ярослава Магучіх',
+        sport: 'Легка атлетика',
+        achievements: 'Олімпійська чемпіонка-2024, рекордсменка світу (2,10 м)',
+        bio: 'Легкоатлетка з Дніпра, яка у 2024 році побила «вічний» світовий рекорд у стрибках у висоту (2,10 м), а також стала чемпіонкою світу, Європи та Олімпійських ігор у Парижі.',
+        badge: '🏃‍♀️ Стрибки у висоту'
+      },
+      {
+        name: 'Ольга Харлан',
+        sport: 'Фехтування',
+        achievements: '2-разова олімпійська чемпіонка, 6 олімпійських медалей',
+        bio: 'Миколаївська шаблістка, 6-разова чемпіонка світу та рекордсменка України за кількістю олімпійських нагород в історії незалежної держави.',
+        badge: '🤺 Фехтування'
+      },
+      {
+        name: 'Андрій Шевченко',
+        sport: 'Футбол',
+        achievements: 'Володар «Золотого м’яча» (2004), переможець Ліги чемпіонів',
+        bio: 'Легендарний нападник київського «Динамо», «Мілана» та збірної України, найкращий бомбардир в історії національної команди (48 голів) та нинішній президент УАФ.',
+        badge: '⚽ Футбол'
+      },
+      {
+        name: 'Сергій Бубка',
+        sport: 'Легка атлетика',
+        achievements: 'Олімпійський чемпіон, 35 світових рекордів',
+        bio: 'Видатний стрибун із жердиною, 6-разовий чемпіон світу, перший атлет в історії, який подолав висоту 6,00 м та 6,15 м.',
+        badge: '🏅 Стрибки з жердиною'
+      },
+      {
+        name: 'Яна Клочкова',
+        sport: 'Плавання',
+        achievements: '4-разова олімпійська чемпіонка, 50 рекордів України',
+        bio: 'Одна з найтитулованіших олімпійок України, дворазова чемпіонка Ігор у Сіднеї-2000 та Афінах-2004 у комплексному плаванні на 200 та 400 метрів.',
+        badge: '🏊‍♀️ Плавання'
+      },
+      {
+        name: 'Еліна Світоліна',
+        sport: 'Теніс',
+        achievements: 'Бронзова призерка Олімпіади-2020, 3-тя ракетка світу',
+        bio: 'Перша в історії України призерка Олімпійських ігор у тенісі, переможниця Підсумкового турніру WTA та 17 турнірів WTA в одиночному розряді.',
+        badge: '🎾 Теніс'
+      },
+      {
+        name: 'Лілія Подкопаєва',
+        sport: 'Спортивна гімнастика',
+        achievements: 'Абсолютна олімпійська чемпіонка Атланти-1996',
+        bio: 'Володарка двох золотих та однієї срібної медалі Олімпіади-1996, авторка унікального гімнастичного елемента, названого на її честь.',
+        badge: '🤸 Гімнастика'
+      }
+    ];
+
+    const quizQuestions = [
+      {
+        question: 'Хто здобув першу золоту олімпійську медаль для незалежної України на зимових Іграх 1994 року?',
+        options: ['Оксана Баюл', 'Яна Клочкова', 'Лілія Подкопаєва', 'Олена Підгрушна'],
+        correct: 0,
+        explanation: 'Фігуристка Оксана Баюл виграла золото зимової Олімпіади-1994 у Ліллегаммері.'
+      },
+      {
+        question: 'Який світовий рекорд встановила Ярослава Магучіх у стрибках у висоту в липні 2024 року?',
+        options: ['2,06 м', '2,08 м', '2,10 м', '2,12 м'],
+        correct: 2,
+        explanation: 'Ярослава Магучіх підкорила планку на висоті 2,10 м, побивши рекорд 1987 року.'
+      },
+      {
+        question: 'Хто з українських спортсменів має найбільшу кількість олімпійських медалей (6 нагород)?',
+        options: ['Яна Клочкова', 'Ольга Харлан', 'Василь Ломаченко', 'Олег Верняєв'],
+        correct: 1,
+        explanation: 'Шаблістка Ольга Харлан здобула 6 олімпійських нагород на Іграх 2008, 2012, 2016 та 2024 років.'
+      },
+      {
+        question: 'У якому році футболіст Андрій Шевченко отримав нагороду «Золотий м’яч»?',
+        options: ['1999', '2002', '2004', '2006'],
+        correct: 2,
+        explanation: 'Андрій Шевченко став володарем «Золотого м’яча» у 2004 році.'
+      },
+      {
+        question: 'Скільки світових рекордів встановив легкоатлет Сергій Бубка протягом своєї кар’єри?',
+        options: ['15', '24', '35', '42'],
+        correct: 2,
+        explanation: 'Сергій Бубка встановив 35 світових рекордів у стрибках із жердиною.'
+      }
+    ];
+
+    const sportsGrid = document.getElementById('sports-grid');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+
+    function renderSports(filter = 'all') {
+      const filtered = filter === 'all'
+        ? sportsArticles
+        : sportsArticles.filter(item => item.category === filter);
+
+      sportsGrid.innerHTML = filtered.map(article => `
+        <article class="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col justify-between card-hover shadow-sm">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-blue-50 text-uaBlue">
+                ${article.categoryLabel}
+              </span>
+              <span class="text-xs text-slate-400 font-medium">${article.readTime}</span>
+            </div>
+            <div class="text-4xl mb-4">${article.icon}</div>
+            <h3 class="font-heading font-bold text-xl text-slate-900 mb-2.5 leading-snug">
+              ${article.title}
+            </h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-6">
+              ${article.summary}
+            </p>
+          </div>
+          <button
+            onclick="openArticle('${article.id}')"
+            class="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-uaBlue text-slate-800 hover:text-white font-semibold text-sm transition flex items-center justify-center gap-2"
+          >
+            Читати статтю <span>→</span>
+          </button>
+        </article>
+      `).join('');
+    }
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => {
+          b.classList.remove('bg-uaBlue', 'text-white');
+          b.classList.add('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+        });
+        btn.classList.remove('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+        btn.classList.add('bg-uaBlue', 'text-white');
+        renderSports(btn.dataset.filter);
+      });
+    });
+
+    const modal = document.getElementById('article-modal');
+    const closeModalBtn = document.getElementById('close-modal');
+
+    window.openArticle = function(id) {
+      const article = sportsArticles.find(a => a.id === id);
+      if (!article) return;
+
+      document.getElementById('modal-badge').textContent = `${article.icon} ${article.categoryLabel}`;
+      document.getElementById('modal-title').textContent = article.title;
+      document.getElementById('modal-subtitle').textContent = `Час читання: ${article.readTime}`;
+      document.getElementById('modal-body').innerHTML = article.content
+        .map(p => `<p>${p}</p>`)
+        .join('');
+
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    };
+
+    function closeModal() {
+      modal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    closeModalBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', e => {
+      if (e.target === modal) closeModal();
+    });
+
+    const athletesGrid = document.getElementById('athletes-grid');
+    const athleteSearch = document.getElementById('athlete-search');
+
+    function renderAthletes(query = '') {
+      const q = query.trim().toLowerCase();
+      const filtered = athletesData.filter(a =>
+        a.name.toLowerCase().includes(q) ||
+        a.sport.toLowerCase().includes(q) ||
+        a.achievements.toLowerCase().includes(q)
+      );
+
+      if (filtered.length === 0) {
+        athletesGrid.innerHTML = `
+          <div class="col-span-full text-center py-10 text-slate-500">
+            Спортсменів за вашим запитом не знайдено. Спробуйте інше ім'я або вид спорту.
+          </div>
+        `;
+        return;
+      }
+
+      athletesGrid.innerHTML = filtered.map(athlete => `
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 card-hover shadow-sm flex flex-col justify-between">
+          <div>
+            <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-900 mb-4">
+              ${athlete.badge}
+            </span>
+            <h3 class="font-heading font-extrabold text-xl text-slate-900 mb-1">
+              ${athlete.name}
+            </h3>
+            <p class="text-xs font-semibold text-uaBlue mb-3">
+              ${athlete.achievements}
+            </p>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              ${athlete.bio}
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-400 font-medium">
+            <span>Україна 🇺🇦</span>
+            <span>Легенда спорту</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    athleteSearch.addEventListener('input', e => renderAthletes(e.target.value));
+
+    const quizContainer = document.getElementById('quiz-container');
+    let currentQuestion = 0;
+    let score = 0;
+    let answered = false;
+
+    function renderQuiz() {
+      if (currentQuestion >= quizQuestions.length) {
+        quizContainer.innerHTML = `
+          <div class="text-center py-6">
+            <div class="text-5xl mb-4">🏆</div>
+            <h3 class="font-heading font-extrabold text-2xl sm:text-3xl mb-2">
+              Ваш результат: <span class="text-uaYellow">${score} з ${quizQuestions.length}</span>
+            </h3>
+            <p class="text-slate-300 mb-8 max-w-md mx-auto">
+              ${score === quizQuestions.length
+                ? 'Неймовірно! Ви справжній експерт з історії українського спорту!'
+                : score >= 3
+                  ? 'Чудовий результат! Ви добре знаєте головні перемоги українських атлетів.'
+                  : 'Гарна спроба! Перегляньте статті вище та спробуйте ще раз.'}
+            </p>
+            <button
+              onclick="restartQuiz()"
+              class="bg-uaYellow hover:bg-amber-400 text-slate-950 font-heading font-bold px-6 py-3 rounded-xl transition"
+            >
+              Пройти ще раз
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      const q = quizQuestions[currentQuestion];
+      quizContainer.innerHTML = `
+        <div class="flex items-center justify-between text-xs font-semibold text-slate-400 mb-4">
+          <span>Питання ${currentQuestion + 1} з ${quizQuestions.length}</span>
+          <span>Бали: ${score}</span>
+        </div>
+        <h3 class="font-heading font-bold text-xl sm:text-2xl text-white mb-6 leading-snug">
+          ${q.question}
+        </h3>
+        <div class="space-y-3" id="quiz-options">
+          ${q.options.map((opt, idx) => `
+            <button
+              onclick="selectAnswer(${idx})"
+              class="quiz-opt w-full text-left p-4 rounded-xl bg-slate-700/70 hover:bg-slate-700 border border-slate-600 font-medium text-sm sm:text-base transition"
+            >
+              ${opt}
+            </button>
+          `).join('')}
+        </div>
+        <div id="quiz-feedback" class="hidden mt-5 p-4 rounded-xl bg-slate-900/80 border border-slate-700 text-sm text-slate-200"></div>
+        <div class="mt-6 flex justify-end">
+          <button
+            id="next-q-btn"
+            onclick="nextQuestion()"
+            class="hidden bg-uaYellow hover:bg-amber-400 text-slate-950 font-heading font-bold px-5 py-2.5 rounded-xl text-sm transition"
+          >
+            Наступне питання →
+          </button>
+        </div>
+      `;
+    }
+
+    window.selectAnswer = function(selectedIdx) {
+      if (answered) return;
+      answered = true;
+
+      const q = quizQuestions[currentQuestion];
+      const optionButtons = document.querySelectorAll('.quiz-opt');
+
+      optionButtons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === q.correct) {
+          btn.classList.remove('bg-slate-700/70', 'border-slate-600');
+          btn.classList.add('bg-emerald-600/30', 'border-emerald-500', 'text-emerald-200');
+        } else if (idx === selectedIdx) {
+          btn.classList.remove('bg-slate-700/70', 'border-slate-600');
+          btn.classList.add('bg-rose-600/30', 'border-rose-500', 'text-rose-200');
+        }
+      });
+
+      if (selectedIdx === q.correct) {
+        score++;
+      }
+
+      const feedback = document.getElementById('quiz-feedback');
+      feedback.textContent = q.explanation;
+      feedback.classList.remove('hidden');
+
+      document.getElementById('next-q-btn').classList.remove('hidden');
+    };
+
+    window.nextQuestion = function() {
+      currentQuestion++;
+      answered = false;
+      renderQuiz();
+    };
+
+    window.restartQuiz = function() {
+      currentQuestion = 0;
+      score = 0;
+      answered = false;
+      renderQuiz();
+    };
+
+    renderSports();
+    renderAthletes();
+    renderQuiz();
+  </script>
+</body>
+</html>
